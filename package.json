@@ -5,7 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "create-user": "node scripts/create-user.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "license": "MIT",
   "dependencies": {
@@ -19,6 +25,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.2",
     "sass": "^1.109.0"
   },
   "private": true,

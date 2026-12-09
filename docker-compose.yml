@@ -1,0 +1,16 @@
+# Uruchomienie w kontenerze:  docker compose up --build
+# Wymaga pliku .env (patrz .env.example). Bez HTTPS ustaw w .env: COOKIE_SECURE=false
+services:
+  helpdesk:
+    build: .
+    ports:
+      - '3000:3000'
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/helpdesk.db
+    volumes:
+      - helpdesk-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  helpdesk-data:

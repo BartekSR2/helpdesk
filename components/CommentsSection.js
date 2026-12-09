@@ -7,12 +7,14 @@ import { formatDate } from '@/lib/format';
 import { LoadingSpinner, ErrorAlert, EmptyState } from './Feedback';
 import ConfirmModal from './ConfirmModal';
 import { useToast } from './ToastProvider';
+import { useUser } from './UserProvider';
 
 export default function CommentsSection({ ticketId, onChange }) {
   const showToast = useToast();
   const { data: comments, error, loading, reload } = useApi(`/api/tickets/${ticketId}/comments`);
 
-  const [form, setForm] = useState({ author: '', content: '' });
+  const user = useUser();
+  const [form, setForm] = useState({ author: user?.name ?? '', content: '' });
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [toDelete, setToDelete] = useState(null);

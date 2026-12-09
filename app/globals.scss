@@ -77,3 +77,11 @@ $enable-negative-margins: true;
   background: rgba(15, 23, 42, 0.5);
   z-index: 1050;
 }
+
+.navbar-user {
+  @include media-breakpoint-down(md) {
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
