@@ -1,0 +1,25 @@
+{
+  "name": "helpdesk",
+  "version": "1.0.0",
+  "description": "Helpdesk – system zgłoszeń serwisowych (Next.js + Bootstrap + Playwright)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.9 <27"
+  }
+}

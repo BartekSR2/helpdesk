@@ -1,0 +1,30 @@
+# zależności
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# baza danych SQLite (tworzona automatycznie przy starcie)
+data/*.db
+data/*.db-*
+
+# zmienne środowiskowe – NIGDY nie trafiają do repozytorium
+.env
+.env.local
+.env.*.local
+
+# wyniki testów
+test-results/
+playwright-report/
+playwright/.auth/
+
+# system / edytor
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# plik generowany automatycznie przez next dev
+AGENTS.md
