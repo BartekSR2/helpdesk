@@ -2,17 +2,17 @@
 
 Aplikacja dla działu IT małej firmy. Pracownicy dodają zgłoszenia awarii, a serwisanci zmieniają ich status i priorytet oraz dopisują komentarze.
 
-> **Etap: część 1 – API REST.** Interfejs użytkownika powstanie w części 2.
+> **Etap: część 2 – interfejs użytkownika.** Testy i zabezpieczenia powstaną w części 3.
 
 ## Wykorzystane frameworki
 
 | Nazwa | Kategoria | Rola w projekcie |
 |---|---|---|
-| Next.js 16 | A – framework aplikacji | struktura projektu, route handlers jako API REST |
-| Bootstrap 5 | B – framework UI | *(część 2)* |
+| Next.js 16 | A – framework aplikacji | struktura projektu, routing oparty na plikach (App Router), strona dynamiczna `[id]`, route handlers jako API REST |
+| Bootstrap 5.3 | B – framework UI | siatka i responsywność, komponenty: navbar, karty, tabele, formularze z walidacją, badge, alerty, modal, toast, pagination; motyw dostosowany w Sass |
 | Playwright | C – framework testowy | *(część 3)* |
 
-Biblioteki pomocnicze: `better-sqlite3` (baza SQLite), `zod` (walidacja danych).
+Biblioteki pomocnicze: `better-sqlite3` (baza SQLite), `zod` (walidacja danych), `bootstrap-icons` (ikony), `sass` (kompilacja motywu).
 
 ## Wymagania
 
@@ -26,7 +26,33 @@ npm install
 npm run dev
 ```
 
-API działa pod adresem `http://localhost:3000/api`. Przy pierwszym uruchomieniu automatycznie powstaje plik bazy `data/helpdesk.db` z kilkoma przykładowymi zgłoszeniami. Dane są zapisywane w pliku, więc nie znikają po ponownym uruchomieniu.
+Aplikacja działa pod adresem `http://localhost:3000`, a API pod `http://localhost:3000/api`. Przy pierwszym uruchomieniu automatycznie powstaje plik bazy `data/helpdesk.db` z kilkoma przykładowymi zgłoszeniami. Dane są zapisywane w pliku, więc nie znikają po ponownym uruchomieniu.
+
+## Strony aplikacji
+
+| Adres | Opis |
+|---|---|
+| `/` | **Pulpit** – liczba zgłoszeń w każdym statusie (kafelki prowadzą do przefiltrowanej listy), alert o otwartych zgłoszeniach krytycznych, 5 ostatnio dodanych zgłoszeń |
+| `/zgloszenia` | **Lista zgłoszeń** – wyszukiwanie, filtr statusu i priorytetu, sortowanie, stronicowanie; filtry zapisywane w adresie URL. Na komputerze tabela, na telefonie karty |
+| `/zgloszenia/nowe` | **Nowe zgłoszenie** – formularz z walidacją (komunikaty pod polami, blokada wysłania niepoprawnych danych) |
+| `/zgloszenia/[id]` | **Szczegóły zgłoszenia** (strona dynamiczna, np. `/zgloszenia/2`) – opis, szybka zmiana statusu, komentarze (dodawanie, usuwanie), usuwanie zgłoszenia z potwierdzeniem |
+| `/zgloszenia/[id]/edycja` | **Edycja zgłoszenia** – ten sam komponent formularza co przy dodawaniu, wypełniony aktualnymi danymi |
+
+Każdy widok pokazuje wskaźnik ładowania podczas pobierania danych i komunikat z przyciskiem „Spróbuj ponownie” przy błędzie. Po każdej operacji pojawia się powiadomienie (toast), a dane są odświeżane.
+
+### Komponenty wielokrotnego użytku (`components/`)
+
+`AppNavbar`, `PageHeader`, `TicketForm` (dodawanie i edycja), `TicketList`, `TicketFilters`, `Pagination`, `CommentsSection`, `StatusBadge` / `PriorityBadge`, `ConfirmModal`, `ToastProvider`, `LoadingSpinner` / `ErrorAlert` / `EmptyState`.
+
+## Zrzuty ekranu
+
+| Pulpit | Lista zgłoszeń |
+|---|---|
+| ![Pulpit](docs/screenshots/pulpit.png) | ![Lista zgłoszeń](docs/screenshots/lista-zgloszen.png) |
+
+| Szczegóły zgłoszenia | Widok na telefonie |
+|---|---|
+| ![Szczegóły zgłoszenia](docs/screenshots/szczegoly-zgloszenia.png) | <img src="docs/screenshots/telefon-lista.png" alt="Lista zgłoszeń na telefonie" width="260"> |
 
 ## API
 
@@ -160,7 +186,11 @@ curl "http://localhost:3000/api/tickets?status=new&sort=priority&order=desc&page
 ## Struktura projektu
 
 ```
+app/                strony (App Router) – page.js, layout.js, globals.scss (motyw)
 app/api/            route handlers (endpointy REST)
+components/         komponenty interfejsu wielokrotnego użytku
+components/views/   widoki klienckie poszczególnych stron
+lib/api-client.js   klient API i hook useApi (ładowanie, błędy, odświeżanie)
 lib/db.js           połączenie z SQLite i schemat tabel
 lib/repository.js   zapytania SQL (warstwa dostępu do danych)
 lib/validation.js   schematy walidacji Zod
